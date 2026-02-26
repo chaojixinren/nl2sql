@@ -56,5 +56,8 @@ Tests requiring LLM API calls (`test_graph.py`, `test_answer.py`, `test_clarify.
 ### Gotchas
 
 - Python packages install to user site-packages (`~/.local/lib/python3.12/site-packages`) since system site-packages is not writable. Use `pip install --user` or just `pip install` (defaults to user).
-- The test scripts use `input()` prompts for interactive sections. Always pipe input (e.g. `echo "y"`) to avoid blocking.
+- The test scripts use `input()` prompts for interactive sections. Always pipe input (e.g. `echo "y"` or `echo "n"`) to avoid blocking.
 - `lower_case_table_names=1` is critical — the application and tests use lowercase table names but the Chinook SQL creates PascalCase tables by default.
+- LLM-dependent tests (`test_graph.py`, `test_join.py`, etc.) can take 30-90s per test case due to LLM API latency. Use `timeout` when running them.
+- The `test_graph.py` script uses stdout buffering; run with `python3 -u` when redirecting output to a file.
+- When running `nl2sql_chat.py` non-interactively, pipe input with `printf 'question\nquit\n' | python3 nl2sql_chat.py`.
